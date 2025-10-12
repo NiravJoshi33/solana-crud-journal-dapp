@@ -2,7 +2,7 @@
 
 use anchor_lang::prelude::*;
 
-declare_id!("Count3AcZucFDPSFBAeHkQ6AvttieKUkyJ8HiQGhQwe");
+declare_id!("F8TyV1xaqvbX1A1ivGWHTQzKtF6jXZMKwi4P3ut4UsAX");
 
 #[program]
 pub mod counter {

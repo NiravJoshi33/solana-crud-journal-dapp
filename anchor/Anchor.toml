@@ -6,7 +6,8 @@ resolution = true
 skip-lint = false
 
 [programs.localnet]
-counter = "Count3AcZucFDPSFBAeHkQ6AvttieKUkyJ8HiQGhQwe"
+counter = "F8TyV1xaqvbX1A1ivGWHTQzKtF6jXZMKwi4P3ut4UsAX"
+crud = "EtbD4LJ5whMFZ1XnR6mZjW6ku6qNPRsGDQcz3ouTitKH"
 
 [registry]
 url = "https://api.apr.dev"
