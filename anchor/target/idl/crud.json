@@ -8,16 +8,16 @@
   },
   "instructions": [
     {
-      "name": "create_journal_entry",
+      "name": "add_journal_entry",
       "discriminator": [
-        48,
-        65,
-        201,
         186,
-        25,
-        41,
-        127,
-        0
+        93,
+        79,
+        75,
+        57,
+        65,
+        166,
+        161
       ],
       "accounts": [
         {
@@ -28,7 +28,28 @@
         {
           "name": "journal_entry",
           "writable": true,
-          "signer": true
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  101,
+                  110,
+                  116,
+                  114,
+                  121
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "payer"
+              },
+              {
+                "kind": "arg",
+                "path": "title"
+              }
+            ]
+          }
         },
         {
           "name": "system_program",
@@ -60,20 +81,46 @@
       ],
       "accounts": [
         {
-          "name": "payer",
+          "name": "author",
           "writable": true,
-          "signer": true
+          "signer": true,
+          "relations": [
+            "journal_entry"
+          ]
         },
         {
           "name": "journal_entry",
-          "writable": true
-        },
-        {
-          "name": "system_program",
-          "address": "11111111111111111111111111111111"
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  101,
+                  110,
+                  116,
+                  114,
+                  121
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "author"
+              },
+              {
+                "kind": "arg",
+                "path": "title"
+              }
+            ]
+          }
         }
       ],
-      "args": []
+      "args": [
+        {
+          "name": "_title",
+          "type": "string"
+        }
+      ]
     },
     {
       "name": "update_journal_entry",
@@ -89,21 +136,47 @@
       ],
       "accounts": [
         {
-          "name": "journal_entry",
-          "writable": true
+          "name": "author",
+          "writable": true,
+          "signer": true,
+          "relations": [
+            "journal_entry"
+          ]
         },
         {
-          "name": "system_program",
-          "address": "11111111111111111111111111111111"
+          "name": "journal_entry",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  101,
+                  110,
+                  116,
+                  114,
+                  121
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "author"
+              },
+              {
+                "kind": "arg",
+                "path": "title"
+              }
+            ]
+          }
         }
       ],
       "args": [
         {
-          "name": "title",
+          "name": "_title",
           "type": "string"
         },
         {
-          "name": "content",
+          "name": "new_content",
           "type": "string"
         }
       ]
@@ -124,6 +197,48 @@
       ]
     }
   ],
+  "errors": [
+    {
+      "code": 6000,
+      "name": "EmptyTitle",
+      "msg": "Title cannot be empty"
+    },
+    {
+      "code": 6001,
+      "name": "TitleTooLong",
+      "msg": "Title is too long (max 32 characters)"
+    },
+    {
+      "code": 6002,
+      "name": "TitleTooShort",
+      "msg": "Title is too short (min 1 character)"
+    },
+    {
+      "code": 6003,
+      "name": "InvalidTitleCharacters",
+      "msg": "Invalid title characters"
+    },
+    {
+      "code": 6004,
+      "name": "EmptyContent",
+      "msg": "Content cannot be empty"
+    },
+    {
+      "code": 6005,
+      "name": "ContentTooLong",
+      "msg": "Content is too long (max 1024 characters)"
+    },
+    {
+      "code": 6006,
+      "name": "ContentTooShort",
+      "msg": "Content is too short (min 1 character)"
+    },
+    {
+      "code": 6007,
+      "name": "Unauthorized",
+      "msg": "Account not authorized"
+    }
+  ],
   "types": [
     {
       "name": "JournalEntry",
@@ -137,6 +252,10 @@
           {
             "name": "content",
             "type": "string"
+          },
+          {
+            "name": "author",
+            "type": "pubkey"
           },
           {
             "name": "created_at",

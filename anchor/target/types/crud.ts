@@ -14,16 +14,16 @@ export type Crud = {
   },
   "instructions": [
     {
-      "name": "createJournalEntry",
+      "name": "addJournalEntry",
       "discriminator": [
-        48,
-        65,
-        201,
         186,
-        25,
-        41,
-        127,
-        0
+        93,
+        79,
+        75,
+        57,
+        65,
+        166,
+        161
       ],
       "accounts": [
         {
@@ -34,7 +34,28 @@ export type Crud = {
         {
           "name": "journalEntry",
           "writable": true,
-          "signer": true
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  101,
+                  110,
+                  116,
+                  114,
+                  121
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "payer"
+              },
+              {
+                "kind": "arg",
+                "path": "title"
+              }
+            ]
+          }
         },
         {
           "name": "systemProgram",
@@ -66,20 +87,46 @@ export type Crud = {
       ],
       "accounts": [
         {
-          "name": "payer",
+          "name": "author",
           "writable": true,
-          "signer": true
+          "signer": true,
+          "relations": [
+            "journalEntry"
+          ]
         },
         {
           "name": "journalEntry",
-          "writable": true
-        },
-        {
-          "name": "systemProgram",
-          "address": "11111111111111111111111111111111"
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  101,
+                  110,
+                  116,
+                  114,
+                  121
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "author"
+              },
+              {
+                "kind": "arg",
+                "path": "title"
+              }
+            ]
+          }
         }
       ],
-      "args": []
+      "args": [
+        {
+          "name": "title",
+          "type": "string"
+        }
+      ]
     },
     {
       "name": "updateJournalEntry",
@@ -95,12 +142,38 @@ export type Crud = {
       ],
       "accounts": [
         {
-          "name": "journalEntry",
-          "writable": true
+          "name": "author",
+          "writable": true,
+          "signer": true,
+          "relations": [
+            "journalEntry"
+          ]
         },
         {
-          "name": "systemProgram",
-          "address": "11111111111111111111111111111111"
+          "name": "journalEntry",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  101,
+                  110,
+                  116,
+                  114,
+                  121
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "author"
+              },
+              {
+                "kind": "arg",
+                "path": "title"
+              }
+            ]
+          }
         }
       ],
       "args": [
@@ -109,7 +182,7 @@ export type Crud = {
           "type": "string"
         },
         {
-          "name": "content",
+          "name": "newContent",
           "type": "string"
         }
       ]
@@ -130,6 +203,48 @@ export type Crud = {
       ]
     }
   ],
+  "errors": [
+    {
+      "code": 6000,
+      "name": "emptyTitle",
+      "msg": "Title cannot be empty"
+    },
+    {
+      "code": 6001,
+      "name": "titleTooLong",
+      "msg": "Title is too long (max 32 characters)"
+    },
+    {
+      "code": 6002,
+      "name": "titleTooShort",
+      "msg": "Title is too short (min 1 character)"
+    },
+    {
+      "code": 6003,
+      "name": "invalidTitleCharacters",
+      "msg": "Invalid title characters"
+    },
+    {
+      "code": 6004,
+      "name": "emptyContent",
+      "msg": "Content cannot be empty"
+    },
+    {
+      "code": 6005,
+      "name": "contentTooLong",
+      "msg": "Content is too long (max 1024 characters)"
+    },
+    {
+      "code": 6006,
+      "name": "contentTooShort",
+      "msg": "Content is too short (min 1 character)"
+    },
+    {
+      "code": 6007,
+      "name": "unauthorized",
+      "msg": "Account not authorized"
+    }
+  ],
   "types": [
     {
       "name": "journalEntry",
@@ -143,6 +258,10 @@ export type Crud = {
           {
             "name": "content",
             "type": "string"
+          },
+          {
+            "name": "author",
+            "type": "pubkey"
           },
           {
             "name": "createdAt",

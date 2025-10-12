@@ -5,7 +5,7 @@
  * IDL can be found at `target/idl/counter.json`.
  */
 export type Counter = {
-  "address": "Count3AcZucFDPSFBAeHkQ6AvttieKUkyJ8HiQGhQwe",
+  "address": "F8TyV1xaqvbX1A1ivGWHTQzKtF6jXZMKwi4P3ut4UsAX",
   "metadata": {
     "name": "counter",
     "version": "0.1.0",
