@@ -1,11 +1,12 @@
 use anchor_lang::prelude::*;
 
 declare_id!("EtbD4LJ5whMFZ1XnR6mZjW6ku6qNPRsGDQcz3ouTitKH");
+pub use crate::ID as CRUD_PROGRAM_ID;
 
 mod constants;
 mod errors;
 mod instructions;
-mod state;
+pub mod state;
 mod validations;
 
 use instructions::*;
